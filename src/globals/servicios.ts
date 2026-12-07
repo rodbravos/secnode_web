@@ -12,8 +12,10 @@ export const SERVICIOS_DATA: Servicio[] = [
     description:
       "Construcción de aplicaciones web, plataformas empresariales y APIs robustas optimizadas para alta disponibilidad.",
     features: [
-      "Arquitecturas Cloud-Native",
-      "Integraciones de API y Automatización",
+      "Aplicaciones web y plataformas empresariales",
+      "Diseño de arquitecturas en la nube",
+      "Desarrollo e integración de APIs",
+      "Automatización de procesos de negocio",
     ],
   },
   {
@@ -22,8 +24,10 @@ export const SERVICIOS_DATA: Servicio[] = [
     description:
       "Consultoría técnica estratégica para optimizar tu infraestructura de TI, migración de servidores y bases de datos.",
     features: [
-      "Auditoría de Infraestructura y Redes",
-      "Optimización de Procesos Digitales",
+      "Evaluación de infraestructura y redes",
+      "Planificación de mejoras tecnológicas",
+      "Asesoría en migración de servidores",
+      "Optimización de procesos digitales",
     ],
   },
   {
@@ -32,8 +36,10 @@ export const SERVICIOS_DATA: Servicio[] = [
     description:
       "Evaluación de vulnerabilidades, planes de respuesta a incidentes y adecuación a leyes de protección de datos.",
     features: [
-      "Pentesting y Análisis de Riesgos",
-      "Cumplimiento Normativo y Protección de Datos",
+      "Evaluación de vulnerabilidades y pentesting",
+      "Análisis de riesgos de seguridad",
+      "Planes de respuesta a incidentes",
+      "Asesoría en normativa y protección de datos",
     ],
   },
   {
@@ -42,8 +48,34 @@ export const SERVICIOS_DATA: Servicio[] = [
     description:
       "Mantenimiento preventivo y correctivo de hardware/software, administración de servidores y soporte remoto.",
     features: [
-      "Monitoreo Proactivo y Helpdesk",
-      "Continuidad Operativa y Backups",
+      "Mantenimiento de hardware y software",
+      "Administración y monitoreo de servidores",
+      "Mesa de ayuda y asistencia remota",
+      "Respaldos y continuidad operativa",
+    ],
+  },
+  {
+    icon: "video-icon",
+    title: "Videovigilancia con IA",
+    description:
+      "Instalación y configuración de cámaras de seguridad para hogares y empresas, con acceso remoto y análisis inteligente según las capacidades de los equipos instalados.",
+    features: [
+      "Detección inteligente de personas y vehículos",
+      "Alertas por intrusión y control perimetral",
+      "Configuración de NVR y acceso remoto",
+      "Instalación y puesta en marcha de cámaras",
+    ],
+  },
+  {
+    icon: "lan-connect-icon",
+    title: "Redes Alámbricas e Inalámbricas",
+    description:
+      "Diseño, instalación y configuración de infraestructura de red para conectar tus equipos y mejorar la cobertura Wi-Fi de tu hogar o empresa.",
+    features: [
+      "Cableado estructurado y puntos de red",
+      "Instalación de racks, switches y routers",
+      "Redes Wi-Fi y puntos de acceso",
+      "Segmentación de red y configuración segura",
     ],
   },
 ];
