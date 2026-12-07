@@ -1,0 +1,75 @@
+name: Astro CI
+
+on:
+  pull_request:
+    branches:
+      - main
+
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Astro - Production Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    # Configuración exclusiva para validar la compilación.
+    env:
+      PUBLIC_CONTACT_API_URL: http://127.0.0.1:8081/api/v1/contact
+      PUBLIC_TURNSTILE_SITE_KEY: "1x00000000000000000000AA"
+
+    steps:
+      # Obtener el código del repositorio.
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      # Configurar Node.js y la caché de dependencias.
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: npm
+
+      # Verificar las versiones del entorno.
+      - name: Verify environment
+        run: |
+          node --version
+          npm --version
+
+      # Instalar las dependencias desde package-lock.json.
+      - name: Install dependencies
+        run: npm ci
+
+      # Generar la compilación estática del sitio.
+      - name: Build Astro application
+        run: npm run build
+
+      # Verificar que las páginas principales fueron generadas.
+      - name: Verify generated pages
+        run: |
+          test -s dist/index.html
+          test -s dist/contacto/index.html
+          test -s dist/servicios/index.html
+          test -s dist/soluciones/index.html
+          test -s dist/404.html
+
+      # Verificar que la página contiene el formulario.
+      - name: Verify contact form integration
+        run: |
+          grep -Fq 'id="contact-form"' \
+            dist/contacto/index.html
+
+          grep -Fq "$PUBLIC_CONTACT_API_URL" \
+            dist/contacto/index.html
+
+          grep -Fq "$PUBLIC_TURNSTILE_SITE_KEY" \
+            dist/contacto/index.html
